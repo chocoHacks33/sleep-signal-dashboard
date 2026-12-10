@@ -38,6 +38,15 @@ export function formatDuration(hours) {
   return `${wholeHours}h ${minutes.toString().padStart(2, "0")}m`;
 }
 
+export function getRoutineOptions(records) {
+  return [...new Set(records.map(({ routine }) => routine))]
+    .sort((left, right) => left.localeCompare(right));
+}
+
+export function filterByRoutine(records, routine) {
+  return routine === "all" ? records : records.filter((record) => record.routine === routine);
+}
+
 const formatNight = (date) => new Intl.DateTimeFormat("en", {
   weekday: "short",
   month: "short",
@@ -49,19 +58,9 @@ const ratingDots = (value, label) => `
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
 
-function render() {
-  const summary = getSleepSummary(sleepRecords);
-  document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
-  document.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${sleepRecords.length}`;
-  document.querySelector("#average-energy").textContent = summary.averageEnergy.toFixed(1);
-  document.querySelector("#bedtime-range").textContent = `${summary.earliestBedtime}–${summary.latestBedtime}`;
-  document.querySelector("#night-count").textContent = `${sleepRecords.length} nights`;
-
-  const firstDate = formatNight(sleepRecords[0].date).replace(/^\w+,?\s*/, "");
-  const lastDate = formatNight(sleepRecords.at(-1).date).replace(/^\w+,?\s*/, "");
-  document.querySelector("#date-range").textContent = `${firstDate} – ${lastDate}`;
-
-  document.querySelector("#sleep-rows").innerHTML = sleepRecords.map((record) => `
+function renderRows(records) {
+  document.querySelector("#night-count").textContent = `${records.length} ${records.length === 1 ? "night" : "nights"}`;
+  document.querySelector("#sleep-rows").innerHTML = records.map((record) => `
     <tr>
       <th scope="row">${formatNight(record.date)}</th>
       <td>${record.bedtime}–${record.wakeTime}</td>
@@ -71,6 +70,32 @@ function render() {
       <td><span class="routine-pill">${record.routine}</span></td>
     </tr>
   `).join("");
+}
+
+function render() {
+  const summary = getSleepSummary(sleepRecords);
+  document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
+  document.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${sleepRecords.length}`;
+  document.querySelector("#average-energy").textContent = summary.averageEnergy.toFixed(1);
+  document.querySelector("#bedtime-range").textContent = `${summary.earliestBedtime}–${summary.latestBedtime}`;
+
+  const firstDate = formatNight(sleepRecords[0].date).replace(/^\w+,?\s*/, "");
+  const lastDate = formatNight(sleepRecords.at(-1).date).replace(/^\w+,?\s*/, "");
+  document.querySelector("#date-range").textContent = `${firstDate} – ${lastDate}`;
+
+  const routineFilter = document.querySelector("#routine-filter");
+  routineFilter.insertAdjacentHTML("beforeend", getRoutineOptions(sleepRecords)
+    .map((routine) => `<option value="${routine}">${routine}</option>`)
+    .join(""));
+  renderRows(sleepRecords);
+
+  routineFilter.addEventListener("change", () => {
+    const visibleRecords = filterByRoutine(sleepRecords, routineFilter.value);
+    renderRows(visibleRecords);
+    document.querySelector("#filter-status").textContent = routineFilter.value === "all"
+      ? `Showing all ${visibleRecords.length} nights.`
+      : `Showing ${visibleRecords.length} ${visibleRecords.length === 1 ? "night" : "nights"} with ${routineFilter.value}.`;
+  });
 }
 
 if (typeof document !== "undefined") {
