@@ -104,7 +104,7 @@ button, input, select { font: inherit; }
   margin-block: 1rem;
 }
 
-.metric-card, .sleep-log {
+.metric-card, .sleep-log, .duration-panel {
   border: 1px solid #282b42;
   background: rgba(19, 21, 39, 0.9);
 }
@@ -120,6 +120,46 @@ button, input, select { font: inherit; }
 .metric-card--accent p, .metric-card--accent span { color: #f0edff; }
 .metric-card strong { display: block; margin-block: 1.3rem 0.25rem; font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.05em; }
 .metric-card span { color: #86839c; font-size: 0.78rem; }
+
+.duration-panel {
+  margin-block: 1rem;
+  border-radius: 1.5rem;
+}
+
+.chart-key, .chart-note { color: #aaa7c5; font-size: 0.78rem; }
+.chart-key { display: flex; align-items: center; gap: 0.45rem; margin: 0; }
+.chart-key span { width: 0.7rem; height: 0.7rem; border-radius: 0.2rem; background: #a796ff; }
+.duration-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(2.5rem, 1fr));
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  min-height: 16rem;
+  padding: 1.75rem 1.5rem 1rem;
+}
+
+.duration-column { display: grid; grid-template-rows: 1.5rem 1fr 1.5rem; gap: 0.5rem; text-align: center; }
+.duration-value, .duration-day { color: #aaa7c5; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+.duration-track {
+  position: relative;
+  overflow: hidden;
+  width: min(3rem, 72%);
+  height: 10rem;
+  margin-inline: auto;
+  border-radius: 0.75rem 0.75rem 0.35rem 0.35rem;
+  background: #22243b;
+}
+
+.duration-bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: 0.2rem;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #c1b6ff, #7d68df);
+}
+
+.chart-note { margin: 0; padding: 0 1.5rem 1.5rem; }
 
 .sleep-log {
   margin-block: 1rem 2rem;
@@ -166,6 +206,8 @@ footer { padding-block: 0 2rem; font-size: 0.75rem; }
   .metrics { grid-template-columns: 1fr; }
   .metric-card { min-height: auto; }
   .metric-card strong { margin-top: 0.8rem; }
+  .duration-chart { gap: 0.3rem; padding-inline: 0.75rem; }
+  .duration-track { width: 70%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
