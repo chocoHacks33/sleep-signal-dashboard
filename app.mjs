@@ -38,6 +38,20 @@ export function formatDuration(hours) {
   return `${wholeHours}h ${minutes.toString().padStart(2, "0")}m`;
 }
 
+export function normalizeSleepTarget(value, fallback = 7.5) {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed) || parsed < 4 || parsed > 12) return fallback;
+  return Math.round(parsed * 4) / 4;
+}
+
+export function getGoalSummary(records, target) {
+  const nightsAtGoal = records.filter(({ duration }) => duration >= target).length;
+  return {
+    nightsAtGoal,
+    percent: records.length === 0 ? 0 : Math.round((nightsAtGoal / records.length) * 100)
+  };
+}
+
 const formatNight = (date) => new Intl.DateTimeFormat("en", {
   weekday: "short",
   month: "short",
@@ -60,6 +74,28 @@ function render() {
   const firstDate = formatNight(sleepRecords[0].date).replace(/^\w+,?\s*/, "");
   const lastDate = formatNight(sleepRecords.at(-1).date).replace(/^\w+,?\s*/, "");
   document.querySelector("#date-range").textContent = `${firstDate} – ${lastDate}`;
+
+  const targetInput = document.querySelector("#sleep-target");
+  const savedTarget = normalizeSleepTarget(localStorage.getItem("sleep-signal-target"));
+  targetInput.value = savedTarget;
+
+  const updateGoal = (target, message = "") => {
+    const goal = getGoalSummary(sleepRecords, target);
+    document.querySelector("#goal-result").textContent = `${goal.nightsAtGoal} of ${sleepRecords.length} nights reached ${target}h`;
+    const progress = document.querySelector("#goal-progress");
+    progress.value = goal.percent;
+    progress.textContent = `${goal.percent}%`;
+    document.querySelector("#goal-status").textContent = message;
+  };
+  updateGoal(savedTarget);
+
+  document.querySelector("#goal-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const target = normalizeSleepTarget(targetInput.value);
+    targetInput.value = target;
+    localStorage.setItem("sleep-signal-target", String(target));
+    updateGoal(target, `Saved a ${target}-hour nightly target on this device.`);
+  });
 
   document.querySelector("#sleep-rows").innerHTML = sleepRecords.map((record) => `
     <tr>

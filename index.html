@@ -50,6 +50,26 @@
         </article>
       </section>
 
+      <section class="goal-panel" aria-labelledby="goal-title">
+        <div>
+          <p class="eyebrow">Personal target</p>
+          <h2 id="goal-title">Set your nightly sleep goal</h2>
+          <p class="goal-copy">Keep a target on this device and see how often the recent week reached it.</p>
+        </div>
+        <form id="goal-form" class="goal-form">
+          <label for="sleep-target">Hours per night</label>
+          <div>
+            <input id="sleep-target" name="sleep-target" type="number" min="4" max="12" step="0.25" value="7.5" inputmode="decimal" />
+            <button type="submit">Save target</button>
+          </div>
+        </form>
+        <div class="goal-result">
+          <strong id="goal-result">—</strong>
+          <progress id="goal-progress" max="100" value="0">0%</progress>
+          <p id="goal-status" aria-live="polite"></p>
+        </div>
+      </section>
+
       <section class="sleep-log" aria-labelledby="sleep-log-title">
         <div class="section-heading">
           <div>
