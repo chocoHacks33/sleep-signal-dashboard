@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Review weekly sleep duration, consistency, and morning energy." />
+    <title>Sleep Signal Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#dashboard">Skip to dashboard</a>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Personal sleep review</p>
+        <h1>Sleep Signal</h1>
+      </div>
+      <p class="date-range" id="date-range"></p>
+    </header>
+
+    <main id="dashboard" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Last seven nights</p>
+          <h2 id="hero-title">Notice the routines behind better mornings.</h2>
+          <p class="hero-copy">A calm weekly view of sleep duration, bedtime rhythm, and the energy you woke up with.</p>
+        </div>
+        <div class="moon" aria-hidden="true"><span></span></div>
+      </section>
+
+      <section class="metrics" aria-label="Weekly sleep summary">
+        <article class="metric-card metric-card--accent">
+          <p>Average sleep</p>
+          <strong id="average-duration">—</strong>
+          <span>per night</span>
+        </article>
+        <article class="metric-card">
+          <p>Restful nights</p>
+          <strong id="restful-nights">—</strong>
+          <span>rated 4 or 5</span>
+        </article>
+        <article class="metric-card">
+          <p>Average energy</p>
+          <strong id="average-energy">—</strong>
+          <span>out of 5</span>
+        </article>
+        <article class="metric-card">
+          <p>Bedtime range</p>
+          <strong id="bedtime-range">—</strong>
+          <span>earliest to latest</span>
+        </article>
+      </section>
+
+      <section class="sleep-log" aria-labelledby="sleep-log-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Nightly detail</p>
+            <h2 id="sleep-log-title">Your recent rhythm</h2>
+          </div>
+          <p id="night-count" class="count-pill"></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Night</th>
+                <th scope="col">Sleep window</th>
+                <th scope="col">Duration</th>
+                <th scope="col">Quality</th>
+                <th scope="col">Morning energy</th>
+                <th scope="col">Evening routine</th>
+              </tr>
+            </thead>
+            <tbody id="sleep-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Local sample data · No account required</p>
+    </footer>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
+
