@@ -38,6 +38,28 @@ export function formatDuration(hours) {
   return `${wholeHours}h ${minutes.toString().padStart(2, "0")}m`;
 }
 
+export function toCsvCell(value) {
+  let text = String(value ?? "");
+  if (/^[=+\-@]/.test(text.trimStart())) {
+    text = `'${text}`;
+  }
+  return `"${text.replaceAll('"', '""')}"`;
+}
+
+export function buildSleepCsv(records) {
+  const headers = ["Date", "Bedtime", "Wake time", "Duration hours", "Quality", "Morning energy", "Evening routine"];
+  const rows = records.map((record) => [
+    record.date,
+    record.bedtime,
+    record.wakeTime,
+    record.duration.toFixed(2),
+    record.quality,
+    record.energy,
+    record.routine
+  ]);
+  return [headers, ...rows].map((row) => row.map(toCsvCell).join(",")).join("\r\n");
+}
+
 const formatNight = (date) => new Intl.DateTimeFormat("en", {
   weekday: "short",
   month: "short",
@@ -71,6 +93,16 @@ function render() {
       <td><span class="routine-pill">${record.routine}</span></td>
     </tr>
   `).join("");
+
+  document.querySelector("#export-csv").addEventListener("click", () => {
+    const blob = new Blob([buildSleepCsv(sleepRecords)], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `sleep-signal-${sleepRecords[0].date}-to-${sleepRecords.at(-1).date}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  });
 }
 
 if (typeof document !== "undefined") {

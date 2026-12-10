@@ -135,6 +135,20 @@ button, input, select { font: inherit; }
 }
 
 .section-heading h2 { font-size: 1.4rem; letter-spacing: -0.035em; }
+.log-actions { display: flex; align-items: center; gap: 0.65rem; }
+.export-button {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #4b4e73;
+  border-radius: 0.65rem;
+  background: #232640;
+  color: #e6e1ff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.export-button:hover { background: #2c2f4e; }
+.export-button:focus-visible { outline: 3px solid #a796ff; outline-offset: 2px; }
 .count-pill, .routine-pill { border-radius: 999px; }
 .count-pill { margin: 0; padding: 0.5rem 0.75rem; background: #252742; color: #cbc6ef; font-size: 0.78rem; font-weight: 700; }
 
@@ -166,6 +180,8 @@ footer { padding-block: 0 2rem; font-size: 0.75rem; }
   .metrics { grid-template-columns: 1fr; }
   .metric-card { min-height: auto; }
   .metric-card strong { margin-top: 0.8rem; }
+  .section-heading { align-items: flex-start; gap: 1rem; }
+  .log-actions { align-items: flex-end; flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
