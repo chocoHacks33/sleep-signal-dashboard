@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { formatDuration, getSleepSummary, sleepRecords } from "./app.mjs";
+import { filterByRoutine, formatDuration, getRoutineOptions, getSleepSummary, sleepRecords } from "./app.mjs";
 
 test("summarizes the seeded week", () => {
   const summary = getSleepSummary(sleepRecords);
@@ -23,6 +23,24 @@ test("returns safe values for an empty log", () => {
 
 test("formats fractional hours for people", () => {
   assert.equal(formatDuration(7.5), "7h 30m");
+});
+
+test("lists each evening routine once in alphabetical order", () => {
+  assert.deepEqual(getRoutineOptions(sleepRecords), [
+    "Evening walk",
+    "Late caffeine",
+    "Late screen",
+    "Reading",
+    "Stretching"
+  ]);
+});
+
+test("filters the sleep log without mutating the source week", () => {
+  const readingNights = filterByRoutine(sleepRecords, "Reading");
+  assert.equal(readingNights.length, 2);
+  assert.ok(readingNights.every(({ routine }) => routine === "Reading"));
+  assert.equal(sleepRecords.length, 7);
+  assert.equal(filterByRoutine(sleepRecords, "all"), sleepRecords);
 });
 
 test("page exposes the dashboard's essential regions", async () => {
