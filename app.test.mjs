@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { formatDuration, getSleepSummary, sleepRecords } from "./app.mjs";
+import { formatDuration, getDurationPercent, getSleepSummary, sleepRecords } from "./app.mjs";
 
 test("summarizes the seeded week", () => {
   const summary = getSleepSummary(sleepRecords);
@@ -25,10 +25,20 @@ test("formats fractional hours for people", () => {
   assert.equal(formatDuration(7.5), "7h 30m");
 });
 
+test("scales sleep duration into a bounded chart height", () => {
+  assert.equal(getDurationPercent(5), 0);
+  assert.equal(getDurationPercent(7), 50);
+  assert.equal(getDurationPercent(9), 100);
+  assert.equal(getDurationPercent(3), 0);
+  assert.equal(getDurationPercent(12), 100);
+  assert.equal(getDurationPercent(7, 8, 8), 0);
+});
+
 test("page exposes the dashboard's essential regions", async () => {
   const html = await readFile(new URL("./index.html", import.meta.url), "utf8");
   assert.match(html, /<main id="dashboard"/);
   assert.match(html, /aria-label="Weekly sleep summary"/);
   assert.match(html, /id="sleep-rows"/);
+  assert.match(html, /aria-label="Sleep duration by night"/);
 });
 

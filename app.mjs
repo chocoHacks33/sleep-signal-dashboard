@@ -38,6 +38,12 @@ export function formatDuration(hours) {
   return `${wholeHours}h ${minutes.toString().padStart(2, "0")}m`;
 }
 
+export function getDurationPercent(hours, minimum = 5, maximum = 9) {
+  if (maximum <= minimum) return 0;
+  const percent = ((hours - minimum) / (maximum - minimum)) * 100;
+  return Math.min(100, Math.max(0, percent));
+}
+
 const formatNight = (date) => new Intl.DateTimeFormat("en", {
   weekday: "short",
   month: "short",
@@ -60,6 +66,16 @@ function render() {
   const firstDate = formatNight(sleepRecords[0].date).replace(/^\w+,?\s*/, "");
   const lastDate = formatNight(sleepRecords.at(-1).date).replace(/^\w+,?\s*/, "");
   document.querySelector("#date-range").textContent = `${firstDate} – ${lastDate}`;
+
+  document.querySelector("#duration-chart").innerHTML = sleepRecords.map((record) => `
+    <div class="duration-column" role="listitem" aria-label="${formatNight(record.date)}: ${formatDuration(record.duration)} asleep">
+      <span class="duration-value" aria-hidden="true">${record.duration.toFixed(1)}h</span>
+      <span class="duration-track" aria-hidden="true">
+        <span class="duration-bar" style="height: ${getDurationPercent(record.duration)}%"></span>
+      </span>
+      <span class="duration-day" aria-hidden="true">${formatNight(record.date).slice(0, 3)}</span>
+    </div>
+  `).join("");
 
   document.querySelector("#sleep-rows").innerHTML = sleepRecords.map((record) => `
     <tr>
