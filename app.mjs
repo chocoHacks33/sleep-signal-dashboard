@@ -38,6 +38,27 @@ export function formatDuration(hours) {
   return `${wholeHours}h ${minutes.toString().padStart(2, "0")}m`;
 }
 
+export function getRoutineInsights(records) {
+  const groups = new Map();
+  records.forEach((record) => {
+    const group = groups.get(record.routine) ?? [];
+    group.push(record);
+    groups.set(record.routine, group);
+  });
+
+  return [...groups.entries()].map(([routine, routineRecords]) => ({
+    routine,
+    nights: routineRecords.length,
+    averageDuration: average(routineRecords.map(({ duration }) => duration)),
+    averageQuality: average(routineRecords.map(({ quality }) => quality)),
+    averageEnergy: average(routineRecords.map(({ energy }) => energy))
+  })).sort((left, right) =>
+    right.averageEnergy - left.averageEnergy
+    || right.averageQuality - left.averageQuality
+    || left.routine.localeCompare(right.routine)
+  );
+}
+
 const formatNight = (date) => new Intl.DateTimeFormat("en", {
   weekday: "short",
   month: "short",
@@ -60,6 +81,22 @@ function render() {
   const firstDate = formatNight(sleepRecords[0].date).replace(/^\w+,?\s*/, "");
   const lastDate = formatNight(sleepRecords.at(-1).date).replace(/^\w+,?\s*/, "");
   document.querySelector("#date-range").textContent = `${firstDate} – ${lastDate}`;
+
+  const routineInsights = getRoutineInsights(sleepRecords);
+  document.querySelector("#routine-insights").innerHTML = routineInsights.map((insight, index) => `
+    <article class="insight-card${index === 0 ? " insight-card--best" : ""}">
+      <div>
+        <h3>${insight.routine}</h3>
+        <span>${insight.nights} ${insight.nights === 1 ? "night" : "nights"}</span>
+      </div>
+      ${index === 0 ? '<p class="best-label">Strongest morning signal</p>' : ""}
+      <dl>
+        <div><dt>Energy</dt><dd>${insight.averageEnergy.toFixed(1)} / 5</dd></div>
+        <div><dt>Quality</dt><dd>${insight.averageQuality.toFixed(1)} / 5</dd></div>
+        <div><dt>Sleep</dt><dd>${formatDuration(insight.averageDuration)}</dd></div>
+      </dl>
+    </article>
+  `).join("");
 
   document.querySelector("#sleep-rows").innerHTML = sleepRecords.map((record) => `
     <tr>

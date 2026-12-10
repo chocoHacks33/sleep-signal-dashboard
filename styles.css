@@ -104,7 +104,7 @@ button, input, select { font: inherit; }
   margin-block: 1rem;
 }
 
-.metric-card, .sleep-log {
+.metric-card, .sleep-log, .insights-panel {
   border: 1px solid #282b42;
   background: rgba(19, 21, 39, 0.9);
 }
@@ -120,6 +120,36 @@ button, input, select { font: inherit; }
 .metric-card--accent p, .metric-card--accent span { color: #f0edff; }
 .metric-card strong { display: block; margin-block: 1.3rem 0.25rem; font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.05em; }
 .metric-card span { color: #86839c; font-size: 0.78rem; }
+
+.insights-panel {
+  margin-block: 1rem;
+  border-radius: 1.5rem;
+}
+
+.insight-note { margin: 0; color: #817e98; font-size: 0.72rem; }
+.routine-insights {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.insight-card {
+  position: relative;
+  padding: 1rem;
+  border: 1px solid #2e314b;
+  border-radius: 1rem;
+  background: #17192d;
+}
+
+.insight-card--best { border-color: #8f7bea; background: linear-gradient(155deg, #302d54, #1b1c33); }
+.insight-card h3 { margin: 0; font-size: 0.92rem; }
+.insight-card > div > span { color: #817e98; font-size: 0.68rem; }
+.best-label { margin: 0.75rem 0 0; color: #c8beff; font-size: 0.66rem; font-weight: 800; text-transform: uppercase; }
+.insight-card dl { display: grid; gap: 0.55rem; margin: 1rem 0 0; }
+.insight-card dl div { display: flex; justify-content: space-between; gap: 0.5rem; }
+.insight-card dt { color: #817e98; font-size: 0.7rem; }
+.insight-card dd { margin: 0; font-size: 0.75rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 
 .sleep-log {
   margin-block: 1rem 2rem;
@@ -157,6 +187,7 @@ footer { padding-block: 0 2rem; font-size: 0.75rem; }
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .hero { grid-template-columns: 1fr; }
   .moon { position: absolute; right: -2rem; bottom: -3rem; opacity: 0.32; }
+  .routine-insights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 520px) {
@@ -166,6 +197,7 @@ footer { padding-block: 0 2rem; font-size: 0.75rem; }
   .metrics { grid-template-columns: 1fr; }
   .metric-card { min-height: auto; }
   .metric-card strong { margin-top: 0.8rem; }
+  .routine-insights { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
