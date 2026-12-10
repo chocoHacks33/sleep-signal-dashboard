@@ -104,7 +104,7 @@ button, input, select { font: inherit; }
   margin-block: 1rem;
 }
 
-.metric-card, .sleep-log {
+.metric-card, .sleep-log, .goal-panel {
   border: 1px solid #282b42;
   background: rgba(19, 21, 39, 0.9);
 }
@@ -120,6 +120,33 @@ button, input, select { font: inherit; }
 .metric-card--accent p, .metric-card--accent span { color: #f0edff; }
 .metric-card strong { display: block; margin-block: 1.3rem 0.25rem; font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.05em; }
 .metric-card span { color: #86839c; font-size: 0.78rem; }
+
+.goal-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(14rem, 0.8fr) minmax(13rem, 0.8fr);
+  gap: 2rem;
+  align-items: center;
+  margin-block: 1rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+}
+
+.goal-panel h2 { margin: 0; font-size: 1.35rem; letter-spacing: -0.035em; }
+.goal-copy { max-width: 44ch; margin: 0.55rem 0 0; color: #aaa7c5; font-size: 0.85rem; line-height: 1.55; }
+.goal-form label { display: block; margin-bottom: 0.5rem; color: #aaa7c5; font-size: 0.78rem; font-weight: 700; }
+.goal-form > div { display: flex; gap: 0.5rem; }
+.goal-form input, .goal-form button {
+  border: 1px solid #3b3e5e;
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.75rem;
+}
+
+.goal-form input { width: 6.5rem; background: #181a2e; color: #f5f3ff; }
+.goal-form button { background: #a796ff; color: #16142a; font-weight: 800; cursor: pointer; }
+.goal-form input:focus-visible, .goal-form button:focus-visible { outline: 3px solid #c9beff; outline-offset: 2px; }
+.goal-result strong { display: block; margin-bottom: 0.65rem; font-size: 0.9rem; }
+.goal-result progress { width: 100%; accent-color: #a796ff; }
+.goal-result p { min-height: 1.2rem; margin: 0.45rem 0 0; color: #aaa7c5; font-size: 0.72rem; }
 
 .sleep-log {
   margin-block: 1rem 2rem;
@@ -157,6 +184,8 @@ footer { padding-block: 0 2rem; font-size: 0.75rem; }
   .metrics { grid-template-columns: repeat(2, 1fr); }
   .hero { grid-template-columns: 1fr; }
   .moon { position: absolute; right: -2rem; bottom: -3rem; opacity: 0.32; }
+  .goal-panel { grid-template-columns: 1fr 1fr; }
+  .goal-panel > :first-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 520px) {
@@ -166,6 +195,8 @@ footer { padding-block: 0 2rem; font-size: 0.75rem; }
   .metrics { grid-template-columns: 1fr; }
   .metric-card { min-height: auto; }
   .metric-card strong { margin-top: 0.8rem; }
+  .goal-panel { grid-template-columns: 1fr; gap: 1.25rem; }
+  .goal-panel > :first-child { grid-column: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
