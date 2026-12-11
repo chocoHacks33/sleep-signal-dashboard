@@ -56,7 +56,16 @@
             <p class="eyebrow">Nightly detail</p>
             <h2 id="sleep-log-title">Your recent rhythm</h2>
           </div>
-          <p id="night-count" class="count-pill"></p>
+          <div class="log-actions">
+            <label for="sort-order">Sort nights</label>
+            <select id="sort-order">
+              <option value="date-desc">Newest first</option>
+              <option value="date-asc">Oldest first</option>
+              <option value="duration-desc">Longest sleep</option>
+              <option value="energy-desc">Highest energy</option>
+            </select>
+            <p id="night-count" class="count-pill"></p>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
