@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { formatDuration, getSleepSummary, sleepRecords } from "./app.mjs";
+import { formatDuration, getSleepSummary, sleepRecords, sortSleepRecords } from "./app.mjs";
 
 test("summarizes the seeded week", () => {
   const summary = getSleepSummary(sleepRecords);
@@ -25,10 +25,24 @@ test("formats fractional hours for people", () => {
   assert.equal(formatDuration(7.5), "7h 30m");
 });
 
+test("sorts nights without changing the source log", () => {
+  const sourceDates = sleepRecords.map(({ date }) => date);
+  assert.deepEqual(
+    sortSleepRecords(sleepRecords, "duration-desc").slice(0, 2).map(({ date }) => date),
+    ["2026-12-05", "2026-12-07"]
+  );
+  assert.deepEqual(
+    sortSleepRecords(sleepRecords, "energy-desc").slice(0, 2).map(({ date }) => date),
+    ["2026-12-07", "2026-12-03"]
+  );
+  assert.deepEqual(sleepRecords.map(({ date }) => date), sourceDates);
+});
+
 test("page exposes the dashboard's essential regions", async () => {
   const html = await readFile(new URL("./index.html", import.meta.url), "utf8");
   assert.match(html, /<main id="dashboard"/);
   assert.match(html, /aria-label="Weekly sleep summary"/);
   assert.match(html, /id="sleep-rows"/);
+  assert.match(html, /id="sort-order"/);
 });
 

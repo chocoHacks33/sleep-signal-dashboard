@@ -38,6 +38,18 @@ export function formatDuration(hours) {
   return `${wholeHours}h ${minutes.toString().padStart(2, "0")}m`;
 }
 
+export function sortSleepRecords(records, order = "date-desc") {
+  const sortedRecords = [...records];
+  const sorters = {
+    "date-desc": (left, right) => right.date.localeCompare(left.date),
+    "date-asc": (left, right) => left.date.localeCompare(right.date),
+    "duration-desc": (left, right) => right.duration - left.duration || right.date.localeCompare(left.date),
+    "energy-desc": (left, right) => right.energy - left.energy || right.date.localeCompare(left.date)
+  };
+
+  return sortedRecords.sort(sorters[order] ?? sorters["date-desc"]);
+}
+
 const formatNight = (date) => new Intl.DateTimeFormat("en", {
   weekday: "short",
   month: "short",
@@ -48,6 +60,19 @@ const ratingDots = (value, label) => `
   <span class="rating" aria-label="${label}: ${value} out of 5">
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
+
+function renderRows(order = "date-desc") {
+  document.querySelector("#sleep-rows").innerHTML = sortSleepRecords(sleepRecords, order).map((record) => `
+    <tr>
+      <th scope="row">${formatNight(record.date)}</th>
+      <td>${record.bedtime}–${record.wakeTime}</td>
+      <td><strong>${formatDuration(record.duration)}</strong></td>
+      <td>${ratingDots(record.quality, "Sleep quality")}</td>
+      <td>${ratingDots(record.energy, "Morning energy")}</td>
+      <td><span class="routine-pill">${record.routine}</span></td>
+    </tr>
+  `).join("");
+}
 
 function render() {
   const summary = getSleepSummary(sleepRecords);
@@ -61,16 +86,9 @@ function render() {
   const lastDate = formatNight(sleepRecords.at(-1).date).replace(/^\w+,?\s*/, "");
   document.querySelector("#date-range").textContent = `${firstDate} – ${lastDate}`;
 
-  document.querySelector("#sleep-rows").innerHTML = sleepRecords.map((record) => `
-    <tr>
-      <th scope="row">${formatNight(record.date)}</th>
-      <td>${record.bedtime}–${record.wakeTime}</td>
-      <td><strong>${formatDuration(record.duration)}</strong></td>
-      <td>${ratingDots(record.quality, "Sleep quality")}</td>
-      <td>${ratingDots(record.energy, "Morning energy")}</td>
-      <td><span class="routine-pill">${record.routine}</span></td>
-    </tr>
-  `).join("");
+  const sortOrder = document.querySelector("#sort-order");
+  renderRows(sortOrder.value);
+  sortOrder.addEventListener("change", () => renderRows(sortOrder.value));
 }
 
 if (typeof document !== "undefined") {

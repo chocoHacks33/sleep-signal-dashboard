@@ -2,6 +2,8 @@
 
 A small, dependency-free dashboard for reviewing sleep duration, bedtime consistency, and morning energy across a recent week.
 
+The nightly log can be sorted by date, sleep duration, or morning energy without changing the underlying records.
+
 ## Run locally
 
 ```bash
