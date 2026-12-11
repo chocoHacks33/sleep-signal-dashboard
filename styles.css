@@ -166,6 +166,50 @@ footer { padding-block: 0 2rem; font-size: 0.75rem; }
   .metrics { grid-template-columns: 1fr; }
   .metric-card { min-height: auto; }
   .metric-card strong { margin-top: 0.8rem; }
+
+  .sleep-log { border: 0; background: transparent; }
+  .section-heading { padding-inline: 0; border-bottom: 0; }
+  .table-wrap { overflow: visible; }
+  table, tbody { display: block; }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  tbody { display: grid; gap: 0.9rem; }
+  tbody tr {
+    display: block;
+    padding: 1rem;
+    border: 1px solid #282b42;
+    border-radius: 1rem;
+    background: rgba(19, 21, 39, 0.9);
+  }
+  tbody th {
+    display: block;
+    padding: 0 0 0.85rem;
+    border-bottom: 1px solid #303249;
+    font-size: 1rem;
+  }
+  tbody td {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 0.8fr) 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0 0;
+    border: 0;
+    white-space: normal;
+  }
+  tbody td::before {
+    color: #817e98;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    content: attr(data-label);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

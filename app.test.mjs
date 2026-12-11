@@ -32,3 +32,10 @@ test("page exposes the dashboard's essential regions", async () => {
   assert.match(html, /id="sleep-rows"/);
 });
 
+test("rendered sleep cells include mobile card labels", async () => {
+  const source = await readFile(new URL("./app.mjs", import.meta.url), "utf8");
+  for (const label of ["Sleep window", "Duration", "Quality", "Morning energy", "Evening routine"]) {
+    assert.match(source, new RegExp(`data-label="${label}"`));
+  }
+});
+
