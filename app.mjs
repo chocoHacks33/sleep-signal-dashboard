@@ -38,6 +38,30 @@ export function formatDuration(hours) {
   return `${wholeHours}h ${minutes.toString().padStart(2, "0")}m`;
 }
 
+export function compareWeekdayWeekend(records) {
+  const groups = records.reduce((result, record) => {
+    const day = new Date(`${record.date}T12:00:00Z`).getUTCDay();
+    result[day === 0 || day === 6 ? "weekend" : "weekday"].push(record);
+    return result;
+  }, { weekday: [], weekend: [] });
+
+  const summarize = (group) => group.length === 0
+    ? { count: 0, averageDuration: 0, averageEnergy: 0 }
+    : {
+        count: group.length,
+        averageDuration: average(group.map(({ duration }) => duration)),
+        averageEnergy: average(group.map(({ energy }) => energy))
+      };
+  const weekday = summarize(groups.weekday);
+  const weekend = summarize(groups.weekend);
+
+  return {
+    weekday,
+    weekend,
+    durationDifference: weekend.averageDuration - weekday.averageDuration
+  };
+}
+
 const formatNight = (date) => new Intl.DateTimeFormat("en", {
   weekday: "short",
   month: "short",
@@ -51,11 +75,20 @@ const ratingDots = (value, label) => `
 
 function render() {
   const summary = getSleepSummary(sleepRecords);
+  const comparison = compareWeekdayWeekend(sleepRecords);
   document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
   document.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${sleepRecords.length}`;
   document.querySelector("#average-energy").textContent = summary.averageEnergy.toFixed(1);
   document.querySelector("#bedtime-range").textContent = `${summary.earliestBedtime}–${summary.latestBedtime}`;
   document.querySelector("#night-count").textContent = `${sleepRecords.length} nights`;
+  document.querySelector("#weekday-duration").textContent = formatDuration(comparison.weekday.averageDuration);
+  document.querySelector("#weekend-duration").textContent = formatDuration(comparison.weekend.averageDuration);
+  document.querySelector("#weekday-energy").textContent = `${comparison.weekday.averageEnergy.toFixed(1)} energy · ${comparison.weekday.count} nights`;
+  document.querySelector("#weekend-energy").textContent = `${comparison.weekend.averageEnergy.toFixed(1)} energy · ${comparison.weekend.count} nights`;
+  const differenceMinutes = Math.round(Math.abs(comparison.durationDifference) * 60);
+  document.querySelector("#comparison-summary").textContent = comparison.durationDifference >= 0
+    ? `Weekend sleep was ${differenceMinutes} min longer`
+    : `Weekend sleep was ${differenceMinutes} min shorter`;
 
   const firstDate = formatNight(sleepRecords[0].date).replace(/^\w+,?\s*/, "");
   const lastDate = formatNight(sleepRecords.at(-1).date).replace(/^\w+,?\s*/, "");
