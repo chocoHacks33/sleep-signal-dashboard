@@ -2,6 +2,8 @@
 
 A small, dependency-free dashboard for reviewing sleep duration, bedtime consistency, and morning energy across a recent week.
 
+Use **Print weekly report** for a paper- and PDF-friendly weekly summary with simplified contrast and page-break-safe cards.
+
 ## Run locally
 
 ```bash

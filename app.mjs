@@ -49,6 +49,10 @@ const ratingDots = (value, label) => `
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
 
+export function printDashboard(printPage) {
+  printPage();
+}
+
 function render() {
   const summary = getSleepSummary(sleepRecords);
   document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
@@ -59,7 +63,10 @@ function render() {
 
   const firstDate = formatNight(sleepRecords[0].date).replace(/^\w+,?\s*/, "");
   const lastDate = formatNight(sleepRecords.at(-1).date).replace(/^\w+,?\s*/, "");
-  document.querySelector("#date-range").textContent = `${firstDate} – ${lastDate}`;
+  const reportRange = `${firstDate} – ${lastDate}`;
+  document.querySelector("#date-range").textContent = reportRange;
+  document.querySelector("#report-range").textContent = reportRange;
+  document.querySelector("#print-report").addEventListener("click", () => printDashboard(() => window.print()));
 
   document.querySelector("#sleep-rows").innerHTML = sleepRecords.map((record) => `
     <tr>

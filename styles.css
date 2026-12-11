@@ -18,6 +18,17 @@ body {
 
 button, input, select { font: inherit; }
 
+button {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #4b4d6d;
+  border-radius: 0.75rem;
+  background: #22253e;
+  color: #f5f3ff;
+  cursor: pointer;
+}
+button:hover { background: #2c2f4d; }
+button:focus-visible { outline: 3px solid #a796ff; outline-offset: 2px; }
+
 .skip-link {
   position: fixed;
   left: 1rem;
@@ -58,6 +69,7 @@ button, input, select { font: inherit; }
 
 .date-range, footer { color: #aaa7c5; }
 .date-range { margin: 0; font-variant-numeric: tabular-nums; }
+.header-actions { display: flex; align-items: center; gap: 1rem; }
 
 .hero {
   position: relative;
@@ -170,4 +182,37 @@ footer { padding-block: 0 2rem; font-size: 0.75rem; }
 
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
+}
+
+@media print {
+  :root { color-scheme: light; background: #ffffff; color: #171721; }
+  body { background: #ffffff; color: #171721; }
+  .skip-link, #print-report, .moon { display: none; }
+  .site-header, main, footer { width: 100%; }
+  .site-header { padding-block: 0 1rem; }
+  .hero {
+    min-height: auto;
+    padding: 1.25rem;
+    border-color: #c9c9d2;
+    background: #f4f3f8;
+    box-shadow: none;
+  }
+  .hero::after { display: none; }
+  .hero h2 { max-width: none; font-size: 2rem; }
+  .hero-copy, .eyebrow, .date-range, footer { color: #555565; }
+  .metrics { grid-template-columns: repeat(4, 1fr); }
+  .metric-card, .metric-card--accent, .sleep-log {
+    border-color: #c9c9d2;
+    background: #ffffff;
+    color: #171721;
+    break-inside: avoid;
+  }
+  .metric-card p, .metric-card span, .metric-card--accent p, .metric-card--accent span { color: #555565; }
+  .sleep-log { margin-bottom: 0.5rem; }
+  .section-heading { border-color: #c9c9d2; }
+  th, td { padding: 0.7rem; border-color: #ddddE4; }
+  thead th, tbody th { color: #343442; }
+  .rating-dot { border: 1px solid #80808e; background: transparent; }
+  .rating-dot.is-filled { border-color: #5c4bb2; background: #5c4bb2; box-shadow: none; }
+  .routine-pill, .count-pill { background: #eeeeF3; color: #343442; }
 }
