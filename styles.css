@@ -104,7 +104,7 @@ button, input, select { font: inherit; }
   margin-block: 1rem;
 }
 
-.metric-card, .sleep-log {
+.metric-card, .sleep-log, .comparison {
   border: 1px solid #282b42;
   background: rgba(19, 21, 39, 0.9);
 }
@@ -120,6 +120,15 @@ button, input, select { font: inherit; }
 .metric-card--accent p, .metric-card--accent span { color: #f0edff; }
 .metric-card strong { display: block; margin-block: 1.3rem 0.25rem; font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.05em; }
 .metric-card span { color: #86839c; font-size: 0.78rem; }
+
+.comparison { margin-block: 1rem; border-radius: 1.5rem; }
+.comparison-summary { max-width: 15rem; margin: 0; color: #bdb7e1; font-size: 0.85rem; text-align: right; }
+.comparison-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
+.comparison-grid article { padding: 1.4rem 1.5rem; }
+.comparison-grid article + article { border-left: 1px solid #282b42; }
+.comparison-grid p { margin: 0 0 0.7rem; color: #8f8ca3; font-size: 0.78rem; font-weight: 700; }
+.comparison-grid strong { display: block; font-size: 1.7rem; letter-spacing: -0.04em; }
+.comparison-grid span { color: #8f8ca3; font-size: 0.78rem; }
 
 .sleep-log {
   margin-block: 1rem 2rem;
@@ -166,6 +175,10 @@ footer { padding-block: 0 2rem; font-size: 0.75rem; }
   .metrics { grid-template-columns: 1fr; }
   .metric-card { min-height: auto; }
   .metric-card strong { margin-top: 0.8rem; }
+  .comparison .section-heading { align-items: start; gap: 0.75rem; flex-direction: column; }
+  .comparison-summary { text-align: left; }
+  .comparison-grid { grid-template-columns: 1fr; }
+  .comparison-grid article + article { border-top: 1px solid #282b42; border-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

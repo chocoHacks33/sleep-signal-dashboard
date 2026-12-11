@@ -2,6 +2,8 @@
 
 A small, dependency-free dashboard for reviewing sleep duration, bedtime consistency, and morning energy across a recent week.
 
+A weekday-versus-weekend comparison highlights changes in average sleep duration and morning energy.
+
 ## Run locally
 
 ```bash
