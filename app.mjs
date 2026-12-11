@@ -64,11 +64,11 @@ function render() {
   document.querySelector("#sleep-rows").innerHTML = sleepRecords.map((record) => `
     <tr>
       <th scope="row">${formatNight(record.date)}</th>
-      <td>${record.bedtime}–${record.wakeTime}</td>
-      <td><strong>${formatDuration(record.duration)}</strong></td>
-      <td>${ratingDots(record.quality, "Sleep quality")}</td>
-      <td>${ratingDots(record.energy, "Morning energy")}</td>
-      <td><span class="routine-pill">${record.routine}</span></td>
+      <td data-label="Sleep window">${record.bedtime}–${record.wakeTime}</td>
+      <td data-label="Duration"><strong>${formatDuration(record.duration)}</strong></td>
+      <td data-label="Quality">${ratingDots(record.quality, "Sleep quality")}</td>
+      <td data-label="Morning energy">${ratingDots(record.energy, "Morning energy")}</td>
+      <td data-label="Evening routine"><span class="routine-pill">${record.routine}</span></td>
     </tr>
   `).join("");
 }

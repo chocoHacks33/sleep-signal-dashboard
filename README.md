@@ -2,6 +2,8 @@
 
 A small, dependency-free dashboard for reviewing sleep duration, bedtime consistency, and morning energy across a recent week.
 
+On narrow screens, the nightly table becomes labelled sleep cards so every field remains readable without horizontal scrolling.
+
 ## Run locally
 
 ```bash
