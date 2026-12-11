@@ -38,6 +38,39 @@ export function formatDuration(hours) {
   return `${wholeHours}h ${minutes.toString().padStart(2, "0")}m`;
 }
 
+const bedtimeMinutes = (bedtime) => {
+  const [hours, minutes] = bedtime.split(":").map(Number);
+  return (hours < 12 ? hours + 24 : hours) * 60 + minutes;
+};
+
+const formatBedtime = (minutes) => {
+  const roundedMinutes = Math.round(minutes) % (24 * 60);
+  const hours = Math.floor(roundedMinutes / 60);
+  const minutePart = roundedMinutes % 60;
+  return `${hours.toString().padStart(2, "0")}:${minutePart.toString().padStart(2, "0")}`;
+};
+
+export function getBedtimeConsistency(records) {
+  if (records.length === 0) {
+    return { averageBedtime: "—", averageDeviationMinutes: 0, label: "No bedtime data yet." };
+  }
+
+  const times = records.map(({ bedtime }) => bedtimeMinutes(bedtime));
+  const averageMinutes = average(times);
+  const averageDeviationMinutes = Math.round(average(times.map((minutes) => Math.abs(minutes - averageMinutes))));
+  const label = averageDeviationMinutes <= 30
+    ? "Your bedtime stayed within a steady rhythm."
+    : averageDeviationMinutes <= 60
+      ? "Your bedtime was fairly steady, with room to tighten the routine."
+      : "Your bedtime varied noticeably across the week.";
+
+  return {
+    averageBedtime: formatBedtime(averageMinutes),
+    averageDeviationMinutes,
+    label
+  };
+}
+
 const formatNight = (date) => new Intl.DateTimeFormat("en", {
   weekday: "short",
   month: "short",
@@ -51,11 +84,15 @@ const ratingDots = (value, label) => `
 
 function render() {
   const summary = getSleepSummary(sleepRecords);
+  const consistency = getBedtimeConsistency(sleepRecords);
   document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
   document.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${sleepRecords.length}`;
   document.querySelector("#average-energy").textContent = summary.averageEnergy.toFixed(1);
   document.querySelector("#bedtime-range").textContent = `${summary.earliestBedtime}–${summary.latestBedtime}`;
   document.querySelector("#night-count").textContent = `${sleepRecords.length} nights`;
+  document.querySelector("#average-bedtime").textContent = consistency.averageBedtime;
+  document.querySelector("#bedtime-deviation").textContent = `± ${consistency.averageDeviationMinutes} min average drift`;
+  document.querySelector("#consistency-note").textContent = consistency.label;
 
   const firstDate = formatNight(sleepRecords[0].date).replace(/^\w+,?\s*/, "");
   const lastDate = formatNight(sleepRecords.at(-1).date).replace(/^\w+,?\s*/, "");

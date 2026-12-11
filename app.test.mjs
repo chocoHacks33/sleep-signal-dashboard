@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { formatDuration, getSleepSummary, sleepRecords } from "./app.mjs";
+import { formatDuration, getBedtimeConsistency, getSleepSummary, sleepRecords } from "./app.mjs";
 
 test("summarizes the seeded week", () => {
   const summary = getSleepSummary(sleepRecords);
@@ -25,10 +25,24 @@ test("formats fractional hours for people", () => {
   assert.equal(formatDuration(7.5), "7h 30m");
 });
 
+test("measures bedtime consistency across midnight", () => {
+  assert.deepEqual(getBedtimeConsistency(sleepRecords), {
+    averageBedtime: "23:25",
+    averageDeviationMinutes: 25,
+    label: "Your bedtime stayed within a steady rhythm."
+  });
+  assert.deepEqual(getBedtimeConsistency([]), {
+    averageBedtime: "—",
+    averageDeviationMinutes: 0,
+    label: "No bedtime data yet."
+  });
+});
+
 test("page exposes the dashboard's essential regions", async () => {
   const html = await readFile(new URL("./index.html", import.meta.url), "utf8");
   assert.match(html, /<main id="dashboard"/);
   assert.match(html, /aria-label="Weekly sleep summary"/);
   assert.match(html, /id="sleep-rows"/);
+  assert.match(html, /id="average-bedtime"/);
 });
 

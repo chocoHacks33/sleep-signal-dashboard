@@ -104,7 +104,7 @@ button, input, select { font: inherit; }
   margin-block: 1rem;
 }
 
-.metric-card, .sleep-log {
+.metric-card, .sleep-log, .signal-card {
   border: 1px solid #282b42;
   background: rgba(19, 21, 39, 0.9);
 }
@@ -120,6 +120,20 @@ button, input, select { font: inherit; }
 .metric-card--accent p, .metric-card--accent span { color: #f0edff; }
 .metric-card strong { display: block; margin-block: 1.3rem 0.25rem; font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.05em; }
 .metric-card span { color: #86839c; font-size: 0.78rem; }
+
+.signal-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding: 1.5rem;
+  border-radius: 1.25rem;
+}
+.signal-card h2 { margin: 0; font-size: 1.35rem; letter-spacing: -0.035em; }
+.signal-card > p { grid-column: 1 / -1; margin: 0; color: #aaa7c5; }
+.signal-reading { text-align: right; }
+.signal-reading strong { display: block; color: #c9bdff; font-size: 2rem; font-variant-numeric: tabular-nums; }
+.signal-reading span { color: #8f8ca3; font-size: 0.78rem; }
 
 .sleep-log {
   margin-block: 1rem 2rem;
@@ -166,6 +180,9 @@ footer { padding-block: 0 2rem; font-size: 0.75rem; }
   .metrics { grid-template-columns: 1fr; }
   .metric-card { min-height: auto; }
   .metric-card strong { margin-top: 0.8rem; }
+  .signal-card { grid-template-columns: 1fr; }
+  .signal-card > p { grid-column: auto; }
+  .signal-reading { text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
