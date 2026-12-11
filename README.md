@@ -2,6 +2,8 @@
 
 A small, dependency-free dashboard for reviewing sleep duration, bedtime consistency, and morning energy across a recent week.
 
+The dashboard measures average bedtime drift across midnight and explains whether the week's rhythm was steady or variable.
+
 ## Run locally
 
 ```bash
