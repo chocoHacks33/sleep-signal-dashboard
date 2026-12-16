@@ -49,19 +49,28 @@ const ratingDots = (value, label) => `
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
 
-function render() {
-  const summary = getSleepSummary(sleepRecords);
-  document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
-  document.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${sleepRecords.length}`;
-  document.querySelector("#average-energy").textContent = summary.averageEnergy.toFixed(1);
-  document.querySelector("#bedtime-range").textContent = `${summary.earliestBedtime}–${summary.latestBedtime}`;
-  document.querySelector("#night-count").textContent = `${sleepRecords.length} nights`;
+export function render(records = sleepRecords, root = document) {
+  if (!records.length) {
+    for (const id of ["average-duration", "restful-nights", "average-energy", "bedtime-range"]) {
+      root.querySelector("#" + id).textContent = "—";
+    }
+    root.querySelector("#night-count").textContent = "0 nights";
+    root.querySelector("#date-range").textContent = "No dates";
+    root.querySelector("#sleep-rows").innerHTML = '<tr><td colspan="6">No nights logged yet.</td></tr>';
+    return;
+  }
+  const summary = getSleepSummary(records);
+  root.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
+  root.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${records.length}`;
+  root.querySelector("#average-energy").textContent = summary.averageEnergy.toFixed(1);
+  root.querySelector("#bedtime-range").textContent = `${summary.earliestBedtime}–${summary.latestBedtime}`;
+  root.querySelector("#night-count").textContent = `${records.length} ${records.length === 1 ? "night" : "nights"}`;
 
-  const firstDate = formatNight(sleepRecords[0].date).replace(/^\w+,?\s*/, "");
-  const lastDate = formatNight(sleepRecords.at(-1).date).replace(/^\w+,?\s*/, "");
-  document.querySelector("#date-range").textContent = `${firstDate} – ${lastDate}`;
+  const firstDate = formatNight(records[0].date).replace(/^\w+,?\s*/, "");
+  const lastDate = formatNight(records.at(-1).date).replace(/^\w+,?\s*/, "");
+  root.querySelector("#date-range").textContent = records.length === 1 ? firstDate : `${firstDate} – ${lastDate}`;
 
-  document.querySelector("#sleep-rows").innerHTML = sleepRecords.map((record) => `
+  root.querySelector("#sleep-rows").innerHTML = records.map((record) => `
     <tr>
       <th scope="row">${formatNight(record.date)}</th>
       <td>${record.bedtime}–${record.wakeTime}</td>
