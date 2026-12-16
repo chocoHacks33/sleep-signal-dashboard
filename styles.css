@@ -146,6 +146,15 @@ tbody th, tbody td { font-size: 0.88rem; }
 tbody th { color: #e7e3f7; }
 tbody tr:last-child > * { border-bottom: 0; }
 
+.rating-number {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .rating .rating-dot { display: none; }
+  .rating .rating-number { display: inline; }
+}
+
 .rating { display: inline-flex; gap: 0.3rem; }
 .rating-dot { width: 0.48rem; height: 0.48rem; border-radius: 50%; background: #34364b; }
 .rating-dot.is-filled { background: #a796ff; box-shadow: 0 0 0.65rem rgba(167, 150, 255, 0.45); }
