@@ -49,9 +49,21 @@ const ratingDots = (value, label) => `
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
 
+export function restfulRun(records) {
+  const newest = [...records].sort((a, b) => b.date.localeCompare(a.date));
+  let count = 0;
+  for (const night of newest) {
+    if (night.quality < 4) break;
+    if (count && Date.parse(newest[count - 1].date) - Date.parse(night.date) !== 86400000) break;
+    count++;
+  }
+  return count;
+}
+
 function render() {
   const summary = getSleepSummary(sleepRecords);
   document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
+  document.querySelector("#restful-run").textContent = `Current streak (4+ rating): ${restfulRun(sleepRecords)}`;
   document.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${sleepRecords.length}`;
   document.querySelector("#average-energy").textContent = summary.averageEnergy.toFixed(1);
   document.querySelector("#bedtime-range").textContent = `${summary.earliestBedtime}–${summary.latestBedtime}`;
