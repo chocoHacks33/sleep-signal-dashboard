@@ -44,9 +44,10 @@ const formatNight = (date) => new Intl.DateTimeFormat("en", {
   day: "numeric"
 }).format(new Date(`${date}T12:00:00`));
 
-const ratingDots = (value, label) => `
-  <span class="rating" aria-label="${label}: ${value} out of 5">
+export const ratingDots = (value, label) => `
+  <span class="rating" role="img" aria-label="${label}: ${value} out of 5">
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
+    <span class="rating-number" aria-hidden="true">${value}/5</span>
   </span>`;
 
 function render() {
