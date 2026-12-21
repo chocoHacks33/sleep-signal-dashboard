@@ -49,7 +49,14 @@ const ratingDots = (value, label) => `
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
 
+export function restfulShare(rows) {
+  if (!rows.length) return "No ratings";
+  const { restfulNights } = getSleepSummary(rows);
+  return `${Math.round(100 * restfulNights / rows.length)}% rated 4 or 5`;
+}
+
 function render() {
+  document.querySelector("#restful-share").textContent = restfulShare(sleepRecords);
   const summary = getSleepSummary(sleepRecords);
   document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
   document.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${sleepRecords.length}`;
