@@ -49,7 +49,13 @@ const ratingDots = (value, label) => `
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
 
+export function energyLows(rows) {
+  const count = rows.filter(row => row.energy <= 2).length;
+  return `${count} ${count === 1 ? "morning" : "mornings"} at 2/5 or below`;
+}
+
 function render() {
+  document.querySelector("#energy-lows").textContent = energyLows(sleepRecords);
   const summary = getSleepSummary(sleepRecords);
   document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
   document.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${sleepRecords.length}`;
