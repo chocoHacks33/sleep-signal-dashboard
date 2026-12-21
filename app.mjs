@@ -49,7 +49,14 @@ const ratingDots = (value, label) => `
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
 
+export function sleepTotal(rows) {
+  if (!rows.length) return "No sleep logged";
+  const minutes = rows.reduce((sum, row) => sum + Math.round(row.duration * 60), 0);
+  return `${Math.floor(minutes / 60)}h ${minutes % 60}m total`;
+}
+
 function render() {
+  document.querySelector("#sleep-total").textContent = sleepTotal(sleepRecords);
   const summary = getSleepSummary(sleepRecords);
   document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
   document.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${sleepRecords.length}`;
