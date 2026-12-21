@@ -49,7 +49,15 @@ const ratingDots = (value, label) => `
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
 
+export function wakeWindow(rows) {
+  if (!rows.length) return "No wake times logged";
+  const times = rows.map(row => row.wakeTime).sort();
+  if (times[0] === times.at(-1)) return `Wake time ${times[0]}`;
+  return `Wake times ranged from ${times[0]} to ${times.at(-1)}.`;
+}
+
 function render() {
+  document.querySelector("#wake-window").textContent = wakeWindow(sleepRecords);
   const summary = getSleepSummary(sleepRecords);
   document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
   document.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${sleepRecords.length}`;
