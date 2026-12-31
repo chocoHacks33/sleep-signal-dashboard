@@ -44,8 +44,13 @@ const formatNight = (date) => new Intl.DateTimeFormat("en", {
   day: "numeric"
 }).format(new Date(`${date}T12:00:00`));
 
+export function escapeText(value) {
+  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+}
+
 const ratingDots = (value, label) => `
-  <span class="rating" aria-label="${label}: ${value} out of 5">
+  <span class="rating" aria-label="${label}: ${escapeText(value)} out of 5">
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
 
@@ -64,11 +69,11 @@ function render() {
   document.querySelector("#sleep-rows").innerHTML = sleepRecords.map((record) => `
     <tr>
       <th scope="row">${formatNight(record.date)}</th>
-      <td>${record.bedtime}–${record.wakeTime}</td>
+      <td>${escapeText(record.bedtime)}–${escapeText(record.wakeTime)}</td>
       <td><strong>${formatDuration(record.duration)}</strong></td>
       <td>${ratingDots(record.quality, "Sleep quality")}</td>
       <td>${ratingDots(record.energy, "Morning energy")}</td>
-      <td><span class="routine-pill">${record.routine}</span></td>
+      <td><span class="routine-pill">${escapeText(record.routine)}</span></td>
     </tr>
   `).join("");
 }
