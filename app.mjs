@@ -49,7 +49,15 @@ const ratingDots = (value, label) => `
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
 
+export function durationSpread(records) {
+  if (records.length < 2) return "Need two nights to compare";
+  const minutes = records.map(({ duration }) => Math.round(duration * 60));
+  const gap = Math.max(...minutes) - Math.min(...minutes);
+  return gap ? gap + " min between shortest and longest" : "Same duration every night";
+}
+
 function render() {
+  document.querySelector("#duration-spread").textContent = durationSpread(sleepRecords);
   const summary = getSleepSummary(sleepRecords);
   document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
   document.querySelector("#restful-nights").textContent = `${summary.restfulNights} / ${sleepRecords.length}`;
