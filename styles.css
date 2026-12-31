@@ -138,6 +138,9 @@ button, input, select { font: inherit; }
 .count-pill, .routine-pill { border-radius: 999px; }
 .count-pill { margin: 0; padding: 0.5rem 0.75rem; background: #252742; color: #cbc6ef; font-size: 0.78rem; font-weight: 700; }
 
+.table-wrap:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+#scroll-help { font-size: 0.875rem; }
+@media print { #scroll-help { display: none; } }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; white-space: nowrap; }
 th, td { padding: 1.1rem 1.5rem; border-bottom: 1px solid #24263b; text-align: left; }
