@@ -49,6 +49,14 @@ const ratingDots = (value, label) => `
     ${Array.from({ length: 5 }, (_, index) => `<span class="rating-dot${index < value ? " is-filled" : ""}" aria-hidden="true"></span>`).join("")}
   </span>`;
 
+export function reportRange(first, last) {
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    month: "short", day: "numeric", year: "numeric", timeZone: "UTC"
+  });
+  const start = formatter.format(new Date(first));
+  return first === last ? start : start + " – " + formatter.format(new Date(last));
+}
+
 function render() {
   const summary = getSleepSummary(sleepRecords);
   document.querySelector("#average-duration").textContent = formatDuration(summary.averageDuration);
@@ -57,9 +65,9 @@ function render() {
   document.querySelector("#bedtime-range").textContent = `${summary.earliestBedtime}–${summary.latestBedtime}`;
   document.querySelector("#night-count").textContent = `${sleepRecords.length} nights`;
 
-  const firstDate = formatNight(sleepRecords[0].date).replace(/^\w+,?\s*/, "");
-  const lastDate = formatNight(sleepRecords.at(-1).date).replace(/^\w+,?\s*/, "");
-  document.querySelector("#date-range").textContent = `${firstDate} – ${lastDate}`;
+  document.querySelector("#date-range").textContent = reportRange(
+    sleepRecords[0].date, sleepRecords.at(-1).date
+  );
 
   document.querySelector("#sleep-rows").innerHTML = sleepRecords.map((record) => `
     <tr>
